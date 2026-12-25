@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 188" stroke="#242420" stroke-width="2" stroke-linejoin="round" fill="#fffaf0">
+  <defs>
+    <g id="layer">
+      <path d="M56 58v7l94 41 94-41v-7" fill="#242420"/>
+      <path d="m56 58 94-41 94 41-94 41Z"/>
+    </g>
+  </defs>
+  <path d="M56 29v116M244 29v116M150 6v176" stroke-width="1" stroke-dasharray="3 4"/>
+  <use href="#layer" y="64"/>
+  <use href="#layer" y="32" fill="#e54c29"/>
+  <use href="#layer"/>
+  <g transform="matrix(1 .435 -1 .435 150 17)">
+    <path d="M12 12h70v14H12zM12 35h21v47H12z" fill="#e54c29"/>
+    <path d="M41 35h41v47H41Z" fill="#242420"/>
+    <path d="M48 44h26M48 51h18M48 58h24" stroke="#fffaf0" stroke-width="3"/>
+  </g>
+</svg>

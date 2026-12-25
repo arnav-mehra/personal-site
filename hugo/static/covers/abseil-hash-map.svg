@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 188" stroke="#242420" stroke-width="2.5" fill="#fffaf0" stroke-linejoin="round">
+  <defs>
+    <g id="slots"><rect width="110" height="35" rx="2"/><path d="M36 0v35M73 0v35"/></g>
+  </defs>
+  <path d="M90 91h26v-52h27m-26 52h26m-26 0v52h26" fill="none"/>
+  <rect x="145" y="26" width="110" height="139" fill="#242420"/>
+  <use href="#slots" x="139" y="21"/><use href="#slots" x="139" y="73"/><use href="#slots" x="139" y="125"/>
+  <path d="M176 73h36v35h-36Z" fill="#e54c29"/>
+  <circle cx="69" cy="96" r="32" fill="#242420"/><circle cx="65" cy="91" r="32" fill="#e54c29"/>
+  <path d="M58 74 53 108M76 74l-5 34M48 83h35M46 99h35" stroke-width="5"/>
+  <path d="M150 39h14m58 0h14m-86 104h14m22 0h14" stroke-width="7"/>
+</svg>

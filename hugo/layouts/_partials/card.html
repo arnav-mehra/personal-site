@@ -1,0 +1,45 @@
+{{ $name := .Params.cardTitle | default .Title }}
+{{ $url := .Params.paper | default .RelPermalink }}
+<div class="project">
+  <button class="flip" hidden aria-label="Flip {{ $name }} card" aria-pressed="false" title="Flip card">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 8h17l-4-4M21 16H4l4 4"/>
+    </svg>
+  </button>
+  <div class="faces">
+    <div class="face front">
+      <div class="preview">
+        {{ if .Params.cover }}
+          <img class="illustration" src="/covers/{{ .Params.cover }}.svg" alt="" loading="lazy">
+        {{ else if .Params.media }}
+          {{ if strings.HasSuffix .Params.media ".mp4" }}
+            <div class="demo-window">
+              <video preload="metadata" muted playsinline loop src="/{{ .Params.media }}#t=0.1" aria-label="{{ $name }} demo"></video>
+            </div>
+          {{ else }}
+            <img loading="lazy" src="/{{ .Params.media }}" alt="{{ $name }} screenshot">
+          {{ end }}
+        {{ end }}
+      </div>
+      <div class="caption">
+        <h3><a href="{{ $url }}">{{ $name }}</a></h3>
+        <p>{{ .Params.caption }}</p>
+        <span class="period">
+          {{ if .Params.paper }}<a href="{{ .Params.paper }}">{{ .Params.period }} <span aria-hidden="true">↗</span></a>
+          {{ else }}{{ .Params.period }}{{ end }}
+        </span>
+      </div>
+    </div>
+    <div class="face reverse" inert>
+      <h3><a href="{{ $url }}">{{ $name }}</a></h3>
+      <p>{{ .RawSummary | default (.Plain | truncate 160) }}</p>
+      {{ with .Params.stack }}<span class="tools">{{ . }}</span>{{ end }}
+      <div class="card-links">
+        {{ with .Params.paper }}<a href="{{ . }}">NeurIPS <span>↗</span></a>{{ end }}
+        <a href="{{ .RelPermalink }}">Read more <span>→</span></a>
+        {{ with .Params.source }}<a href="{{ . }}">GitHub <span>↗</span></a>{{ end }}
+        {{ with .Params.demo }}<a href="{{ . }}">Visit <span>↗</span></a>{{ end }}
+      </div>
+    </div>
+  </div>
+</div>

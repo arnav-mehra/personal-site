@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 188" stroke="#21211e" stroke-linejoin="round" stroke-width="2">
+  <defs>
+    <pattern id="check" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 0h20v20H0ZM20 20h20v20H20Z" fill="#282824" stroke="none"/>
+    </pattern>
+  </defs>
+  <circle cx="169" cy="74" r="57" fill="#e54c29" stroke="none"/>
+  <path d="M51 118v7l96 49 102-49v-7" fill="#21211e"/>
+  <g transform="matrix(1.2 .6 -1.2 .6 150 68)">
+    <rect width="82" height="82" x="-1" y="-1" fill="#fffaf0" stroke-width="1.8"/>
+    <rect width="80" height="80" fill="url(#check)" stroke="none"/>
+    <path d="M0 40h20v20H0ZM60 0h20v20H60Z" stroke="none" fill="#ed512c"/>
+  </g>
+  <g fill="#242420" stroke="#faf6e9" stroke-width="2.5">
+    <path d="M111 120c-1-23 32-27 35-53l-17 7-10 13-17-10 1-10 26-32 1-17 15 9 12-9 3 12c31 13 43 50 29 90Z"/>
+    <path d="M146 27q47 15 28 82M149 59q-3 10-16 13M112 79l5-7m12-23 8-4" fill="none"/>
+    <path d="M109 112h80l7 13q-45 13-93 0Z"/>
+    <path d="M113 119h69" stroke-width="1.4"/>
+  </g>
+  <path d="m151 35 10 6-5 5 13 4-5 5 10 6-5 4 8 9" fill="none" stroke="#fffaf0" stroke-width="1.5"/>
+</svg>

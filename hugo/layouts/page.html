@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article>
+{{ with .Parent }}{{ if not .IsHome }}<a class="back" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}{{ end }}
+{{ if eq .Title "Background" }}<img class="portrait" src="/assets/profile-pic.jfif" alt="Arnav Mehra">{{ end }}
+<h1>{{ .Title }}</h1>
+{{ if eq .RelPermalink "/background/" }}<div class="links">{{ partial "resume.html" . }}</div>{{ end }}
+{{ with .Params.stack }}<p class="meta">{{ . }} · {{ $.Params.period }}</p>{{ end }}
+{{ partial "prose.html" . }}
+<div class="links">
+{{ with .Params.source }}<a href="{{ . }}">Source on GitHub ↗</a>{{ end }}
+{{ with .Params.demo }}<a href="{{ . }}">Visit project ↗</a>{{ end }}
+</div>
+{{ with .Params.media }}
+{{ if strings.HasSuffix . ".mp4" }}<video controls playsinline muted src="/{{ . }}"></video>
+{{ else }}<img src="/{{ . }}" alt="{{ $.Title }} screenshot">{{ end }}
+{{ end }}
+</article>
+{{ end }}

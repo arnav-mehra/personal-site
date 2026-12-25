@@ -1,4 +1,10 @@
-# PersonalSite
+# Arnav Mehra
+
+The public site uses [Hugo](hugo/README.md). Run `hugo server --source hugo --disableFastRender` for local development. With Hugo 0.173.1 and Node installed, `npm run build` creates the production files in `dist/hugo/`. No Angular dependencies are required for this build.
+
+To publish, run the **Publish Hugo site** workflow on `main` in GitHub Actions. It builds the site from a fresh checkout and deploys only Firebase Hosting. Pushing alone does not deploy.
+
+## Original Angular site
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.1.2.
 
@@ -12,7 +18,7 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Run `npm run build:angular` to build the original site in `dist/personal-site/`.
 
 ## Running unit tests
 

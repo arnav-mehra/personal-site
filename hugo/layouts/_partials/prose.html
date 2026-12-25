@@ -1,0 +1,2 @@
+{{/* An inline wrapper lets the background fade follow each line of a Markdown paragraph. */}}
+{{- .Content | replaceRE `(?s)<p>(.*?)</p>` `<p><span class="prose-line">$1</span></p>` | safeHTML -}}

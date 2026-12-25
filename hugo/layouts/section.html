@@ -1,0 +1,18 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ if eq .Section "projects" }}
+  <h2>Ongoing projects</h2>
+  <div class="cards">
+    {{ with site.GetPage "/research" }}{{ partial "card.html" . }}{{ end }}
+    {{ range where .RegularPages "Params.ongoing" true }}{{ partial "card.html" . }}{{ end }}
+  </div>
+  <h2>Past projects</h2>
+  <div class="cards">
+    {{ range where .RegularPages "Params.ongoing" "!=" true }}{{ partial "card.html" . }}{{ end }}
+  </div>
+  <script src="{{ (resources.Get "cards.js" | fingerprint).RelPermalink }}" type="module"></script>
+{{ else }}
+  {{ range .RegularPages }}{{ partial "row.html" . }}{{ end }}
+{{ end }}
+{{ end }}

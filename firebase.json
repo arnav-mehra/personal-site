@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "personal-site-fc352",
+    "public": "dist/hugo",
+    "ignore": ["**/.*", "**/node_modules/**"]
+  }
+}

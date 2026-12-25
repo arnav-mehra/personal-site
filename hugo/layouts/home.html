@@ -1,0 +1,53 @@
+{{ define "main" }}
+<section class="intro">
+  <hgroup>
+    <h1>{{ .Title }}<span>.</span></h1>
+    <p>{{ .Params.tagline }}</p>
+  </hgroup>
+  <div class="bio">
+    {{ partial "prose.html" . }}
+    {{ partial "links.html" . }}
+  </div>
+</section>
+<section>
+<h2><a href="/research/">Research</a></h2>
+{{ with site.GetPage "/research" }}
+<a href="{{ .Params.paper }}" class="paper">
+<svg class="cake" viewBox="0 0 100 100" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <path d="M3 0V6.5" stroke-width="1.4"/>
+    </pattern>
+    <path id="slice" d="M0 0V-42A42 42 0 0 1 36.373 21Z"/>
+  </defs>
+  <g transform="translate(46.5 52)">
+    <use href="#slice" transform="rotate(120)" fill="var(--paper)"/>
+    <use href="#slice" transform="rotate(240)" fill="url(#hatch)"/>
+    <use href="#slice" transform="translate(7 -4)" fill="var(--brand)"/>
+  </g>
+</svg>
+<div><small>{{ .Params.period }}</small>
+<h3>On Hierarchies of Fairness Notions in Cake Cutting: From Proportionality to Super Envy-Freeness</h3>
+<p>Arnav Mehra &amp; Alexandros Psomas</p></div><b aria-hidden="true">↗</b></a>
+{{ end }}
+</section>
+<section>
+<div class="heading"><h2>Selected projects</h2><a href="/projects/">All projects <span aria-hidden="true">→</span></a></div>
+<div class="cards">
+  {{ range slice "a-script" "chess-engine" "l-system-visualizer" }}
+    {{ with site.GetPage (printf "/projects/%s" .) }}{{ partial "card.html" . }}{{ end }}
+  {{ end }}
+</div>
+<script src="{{ (resources.Get "cards.js" | fingerprint).RelPermalink }}" type="module"></script>
+</section>
+{{ with .Params.friends }}
+<section id="friends" aria-labelledby="friends-title">
+  <h2 id="friends-title">Friends</h2>
+  <ul class="links friends">
+    {{ range . }}
+    <li><a href="{{ .url }}" rel="friend">{{ .name }}&nbsp;<span aria-hidden="true">↗</span></a></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}

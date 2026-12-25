@@ -1,0 +1,3 @@
+{{- with site.GetPage "/research" -}}
+<a href="{{ .Params.paper }}">{{ .Params.period }} <span aria-hidden="true">↗</span></a>
+{{- end -}}

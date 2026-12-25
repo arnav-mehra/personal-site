@@ -1,0 +1,15 @@
+baseURL = 'https://arnavmehra.com/'
+title = 'Arnav Mehra'
+disableKinds = ['taxonomy','term']
+[[module.mounts]]
+source = 'static'
+target = 'static'
+[[module.mounts]]
+source = '../src/assets'
+target = 'static/assets'
+
+# Always fetch the current HTML when switching pages during local development.
+[[server.headers]]
+for = '/**'
+[server.headers.values]
+Cache-Control = 'no-store'

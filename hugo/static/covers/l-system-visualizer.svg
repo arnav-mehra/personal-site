@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 188" fill="none" stroke="#20241e" stroke-linecap="round">
+  <defs>
+    <g id="twig" stroke-width="4">
+      <path d="M0 0v-29m0 17-15-13M0-18l14-14"/>
+      <g fill="#e54c29" stroke="none">
+        <circle cy="-30" r="6"/><circle cx="-15" cy="-25" r="6"/><circle cx="14" cy="-32" r="6"/>
+      </g>
+    </g>
+    <g id="branch">
+      <path d="M0 0v-40" stroke-width="4"/>
+      <use href="#twig" transform="translate(0 -40) scale(.86)"/>
+      <use href="#twig" transform="translate(0 -26) rotate(35)"/>
+      <use href="#twig" transform="translate(0 -16) rotate(-40) scale(1.2)"/>
+    </g>
+    <g id="bough">
+      <path d="M0 0v-37" stroke-width="4.5"/>
+      <use href="#branch" transform="translate(0 -37) scale(.74)"/>
+      <use href="#branch" transform="translate(0 -22) rotate(-35) scale(.8)"/>
+      <use href="#branch" transform="translate(0 -12) rotate(39) scale(.8)"/>
+    </g>
+    <g id="limb">
+      <path d="M0 0v-38" stroke-width="5"/>
+      <use href="#bough" transform="translate(0 -38) scale(.75)"/>
+      <use href="#bough" transform="translate(0 -24) rotate(31) scale(.69)"/>
+      <use href="#bough" transform="translate(0 -13) rotate(-32) scale(.68)"/>
+    </g>
+  </defs>
+  <circle cx="150" cy="92" r="75" stroke-dasharray="2 5" stroke="#989586"/>
+  <g transform="translate(150 165)">
+    <path d="M0 0v-47" stroke-width="6"/>
+    <use href="#limb" transform="translate(0 -46) scale(.92)"/>
+    <use href="#limb" transform="translate(0 -32) rotate(-42) scale(.9)"/>
+    <use href="#limb" transform="translate(0 -32) rotate(42) scale(-.9 .9)"/>
+    <path d="M-39 0h78M-23 5h46" stroke-width="2"/>
+  </g>
+</svg>

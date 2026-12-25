@@ -4,7 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "hugo --source hugo --destination ../dist/hugo --cleanDestinationDir --minify --panicOnWarning",
+    "build:angular": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 188" stroke="#242420" stroke-width="2.5" fill="#fffaf0">
+  <defs>
+    <g id="node"><circle r="16" cx="3" cy="4" fill="#242420"/><circle r="16"/></g>
+  </defs>
+  <path d="M55 100 113 36 149 96 55 100 118 147 149 96 218 45 239 122 149 96M113 36 218 45M118 147 239 122" fill="none"/>
+  <use href="#node" x="55" y="100"/><use href="#node" x="113" y="36" fill="#e54c29"/>
+  <use href="#node" x="118" y="147"/><use href="#node" x="218" y="45"/>
+  <use href="#node" x="239" y="122" fill="#e54c29"/>
+  <circle cx="152" cy="100" r="26" fill="#242420"/><circle cx="149" cy="96" r="26" fill="#e54c29"/>
+  <circle cx="149" cy="96" r="8"/>
+</svg>

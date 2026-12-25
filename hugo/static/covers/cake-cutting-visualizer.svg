@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 188" stroke="#242420" stroke-width="2" fill="#fffaf0">
+  <defs>
+    <pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <g transform="translate(110 91)">
+    <circle cx="4" cy="6" r="65" fill="#242420"/>
+    <circle r="65"/>
+    <path d="M0 0 0-65A65 65 0 0 0-56 33Z" fill="url(#stripes)"/>
+    <path d="M0 0 -56 33A65 65 0 0 0 40 51Z" fill="#242420"/>
+    <path d="M9-6V-71A65 65 0 0 1 69-31Z" fill="#e54c29"/>
+  </g>
+  <g transform="translate(204 36)">
+    <path d="M0 0v110M24 0v110M48 0v110"/>
+    <rect x="-6" y="20" width="12" height="21" rx="2" fill="#e54c29"/>
+    <rect x="18" y="75" width="12" height="21" rx="2"/>
+    <rect x="42" y="46" width="12" height="21" rx="2" fill="#242420"/>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}Arnav Mehra</title>
+  <meta name="description" content="{{ .Summary | plainify | truncate 155 }}">
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch { /* Storage is optional. */ }
+  </script>
+  <link rel="stylesheet" href="{{ (resources.Get "style.css" | fingerprint).RelPermalink }}">
+  <link rel="icon" href="/glider.svg">
+</head>
+<body>
+  {{ if hugo.IsServer }}
+    <div hidden id="motion-check" style="position:fixed;bottom:12px;right:12px;z-index:5;background:#191919;color:#fff;font:14px/1.5 monospace;padding:10px 14px;border-radius:var(--radius);pointer-events:none">
+      Waiting for animation script
+    </div>
+    <script>
+      if (new URLSearchParams(location.search).has('motion-check')) {
+        document.getElementById('motion-check').hidden = false;
+      }
+    </script>
+  {{ end }}
+  <canvas id="life" aria-hidden="true"></canvas>
+  <header>
+    <a class="brand" href="/" aria-label="{{ site.Title }} home">
+      <img src="/glider.svg" width="27" height="27" alt="">
+      {{ if not .IsHome }}{{ site.Title }}{{ end }}
+    </a>
+    <nav>
+      {{ range slice "research" "projects" "background" }}
+        <a href="/{{ . }}/" {{ if or (eq $.Section .) (eq $.RelPermalink (printf "/%s/" .)) }}aria-current="page"{{ end }}>{{ title . }}</a>
+      {{ end }}
+    </nav>
+    <div class="controls">
+      <button hidden id="toggle" aria-label="Pause background animation" title="Pause background animation">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="pause" d="M8 5v14M16 5v14"/>
+          <path class="play" d="M6 4l13 8-13 8z"/>
+        </svg>
+      </button>
+      <button hidden id="theme" aria-label="Dark mode" title="Dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer><a href="/">© Arnav Mehra</a>{{ partial "links.html" . }}</footer>
+  <script>
+    const theme = document.querySelector('#theme');
+    const root = document.documentElement;
+    function updateThemeControl() {
+      const dark = root.dataset.theme === 'dark';
+      theme.setAttribute('aria-pressed', String(dark));
+      theme.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+    theme.hidden = false;
+    updateThemeControl();
+    theme.onclick = () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      updateThemeControl();
+      try {
+        localStorage.setItem('theme', root.dataset.theme);
+      } catch { /* Keep the current page usable without storage. */ }
+    };
+  </script>
+  <script type="module" src="{{ (resources.Get "life.js" | fingerprint).RelPermalink }}"></script>
+</body>
+</html>

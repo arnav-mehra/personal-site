@@ -47,7 +47,6 @@ Thumbs.db
 
 #firebase
 .firebase
-.github
 .firebaserc
-firebase.json
+firebase-debug*.log
 package-lock.json

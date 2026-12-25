@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 188" stroke="#242420" stroke-width="2.5" stroke-linejoin="round" fill="#fffaf0">
+  <defs>
+    <g id="pins"><path d="M0 0v22m20-22v22m20-22v22m20-22v22" stroke-width="8"/></g>
+    <g id="wires"><path d="M100 64H75L55 44H36m64 80H75l-20 20H36m64-50H45" fill="none"/>
+      <circle cx="36" cy="44" r="5"/><circle cx="45" cy="94" r="5" fill="#e54c29"/><circle cx="36" cy="144" r="5"/>
+    </g>
+  </defs>
+  <use href="#pins" x="120" y="21"/><use href="#pins" x="120" y="145"/>
+  <use href="#wires"/><use href="#wires" transform="translate(300) scale(-1 1)"/>
+  <rect x="101" y="44" width="108" height="108" rx="9" fill="#e54c29"/>
+  <rect x="96" y="40" width="108" height="108" rx="9" fill="#242420"/>
+  <circle cx="108" cy="52" r="4" fill="#fffaf0"/>
+  <path d="M110 84h19m-19 20h19m43-10h18" stroke="#fffaf0" fill="none"/>
+  <path d="M128 72v44h16a22 22 0 0 0 0-44Z"/>
+  <circle cx="172" cy="94" r="6" fill="#e54c29" stroke="#fffaf0"/>
+</svg>
